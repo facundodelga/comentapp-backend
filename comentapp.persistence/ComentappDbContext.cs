@@ -1,6 +1,8 @@
-﻿using comentapp.persistence.Models;
+﻿using System.Text.Json;
+using comentapp.persistence.Models;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace comentapp.persistence
 {
@@ -27,8 +29,23 @@ namespace comentapp.persistence
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            // PresetAmounts: List<decimal> <-> columna JSON string.
+            var presetConverter = new Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<List<decimal>, string>(
+                v => JsonSerializer.Serialize(v, (JsonSerializerOptions?)null),
+                v => JsonSerializer.Deserialize<List<decimal>>(v, (JsonSerializerOptions?)null) ?? new List<decimal>());
+
+            var presetComparer = new ValueComparer<List<decimal>>(
+                (a, b) => a!.SequenceEqual(b!),
+                v => v.Aggregate(0, (h, x) => HashCode.Combine(h, x.GetHashCode())),
+                v => v.ToList());
+
             modelBuilder.Entity<Creator>(entity =>
             {
+                entity.Property(c => c.MinimumAmount).HasColumnType("decimal(18,2)");
+                entity.Property(c => c.PresetAmounts)
+                    .HasConversion(presetConverter, presetComparer);
+
                 entity.HasOne(c => c.User)
                     .WithOne(u => u.Creator)
                     .HasForeignKey<Creator>(c => c.UserId)

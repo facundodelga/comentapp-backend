@@ -19,7 +19,7 @@ Design note: registration (step 2) takes **only `creatorName`**. `description`/s
 
 Missing:
 
-- `PATCH /Creators/me` (step 3 page fields).
+- ~~`PATCH /Creators/me` (step 3 page fields)~~ — done, see `feature-creator-page-config.md` (`PATCH /Creators/me/page-config`).
 - `GET /Creators` public search + pagination.
 - `GET /Authentication/me` `isCreator` flag (still returns only name/email).
 - DB-level unique index on `CreatorName` (currently enforced only in service).

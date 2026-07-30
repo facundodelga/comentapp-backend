@@ -22,6 +22,15 @@ namespace comentapp.persistence.Models
         public string? KickLink { get; set; }
         [StringLength(1000)]
         public string? Description { get; set; }
+
+        [StringLength(300)]
+        public string? CoverPhotoUrl { get; set; }
+        public decimal? MinimumAmount { get; set; }
+        /// <summary>Montos preseteados. Persistido como columna JSON via ValueConverter.</summary>
+        public List<decimal> PresetAmounts { get; set; } = new();
+        /// <summary>Si los donantes pueden incluir links en el comentario.</summary>
+        public bool AllowLinks { get; set; }
+
         public CreatorMercadoPagoAccount? MercadoPagoAccount { get; set; }
 
 

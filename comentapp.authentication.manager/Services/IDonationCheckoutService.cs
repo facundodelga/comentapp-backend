@@ -7,6 +7,8 @@ namespace Comentapp.AuthenticationManager.Endpoint.Services
         None = 0,
         CreatorNotFound,
         CreatorNotConnected,
+        BelowMinimum,
+        LinksNotAllowed,
         CheckoutFailed,
     }
 

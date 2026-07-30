@@ -10,5 +10,10 @@ namespace comentapp.persistence.Repository.Implementation
         {
             return await _context.Creators.FirstOrDefaultAsync(c => c.UserId == userId);
         }
+
+        public async Task<Creator?> GetByCreatorNameAsync(string creatorName)
+        {
+            return await _context.Creators.FirstOrDefaultAsync(c => c.CreatorName == creatorName);
+        }
     }
 }

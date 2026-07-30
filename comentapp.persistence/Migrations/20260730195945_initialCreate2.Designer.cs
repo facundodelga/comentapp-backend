@@ -12,8 +12,8 @@ using comentapp.persistence;
 namespace comentapp.persistence.Migrations
 {
     [DbContext(typeof(ComentappDbContext))]
-    [Migration("20260709195840_CreatePayments")]
-    partial class CreatePayments
+    [Migration("20260730195945_initialCreate2")]
+    partial class initialCreate2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -106,10 +106,6 @@ namespace comentapp.persistence.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
-                    b.Property<string>("MercadoPagoAccount")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("TikTokLink")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
@@ -133,6 +129,92 @@ namespace comentapp.persistence.Migrations
                     b.ToTable("Creators");
                 });
 
+            modelBuilder.Entity("comentapp.persistence.Models.CreatorMercadoPagoAccount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AccessTokenEncrypted")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ConnectedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CreatorId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsConnected")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MpUserId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("PublicKey")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("RefreshTokenEncrypted")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("TokenExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatorId")
+                        .IsUnique();
+
+                    b.HasIndex("MpUserId")
+                        .IsUnique();
+
+                    b.ToTable("CreatorMercadoPagoAccounts");
+                });
+
+            modelBuilder.Entity("comentapp.persistence.Models.MercadoPagoOAuthState", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CreatorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("Used")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatorId");
+
+                    b.HasIndex("State")
+                        .IsUnique();
+
+                    b.ToTable("MercadoPagoOAuthStates");
+                });
+
             modelBuilder.Entity("comentapp.persistence.Models.Payment", b =>
                 {
                     b.Property<int>("Id")
@@ -144,6 +226,9 @@ namespace comentapp.persistence.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("CollectorId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("CommentId")
                         .HasColumnType("int");
 
@@ -153,6 +238,9 @@ namespace comentapp.persistence.Migrations
                     b.Property<int>("CreatorId")
                         .HasColumnType("int");
 
+                    b.Property<decimal>("MarketplaceFee")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("MercadoPagoId")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -160,6 +248,12 @@ namespace comentapp.persistence.Migrations
                     b.Property<string>("Method")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MpRawStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("NetReceivedAmount")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("PayedAt")
                         .HasColumnType("datetime2");
@@ -169,6 +263,9 @@ namespace comentapp.persistence.Migrations
 
                     b.Property<string>("PreferenceId")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StatusDetail")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("UpdatedAt")
@@ -185,7 +282,7 @@ namespace comentapp.persistence.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Payment");
+                    b.ToTable("Payments");
                 });
 
             modelBuilder.Entity("comentapp.persistence.Models.PaymentStatus", b =>
@@ -202,7 +299,7 @@ namespace comentapp.persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PaymentStatus");
+                    b.ToTable("PaymentStatuses");
                 });
 
             modelBuilder.Entity("comentapp.persistence.Models.RefreshToken", b =>
@@ -331,6 +428,28 @@ namespace comentapp.persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("comentapp.persistence.Models.CreatorMercadoPagoAccount", b =>
+                {
+                    b.HasOne("comentapp.persistence.Models.Creator", "Creator")
+                        .WithOne("MercadoPagoAccount")
+                        .HasForeignKey("comentapp.persistence.Models.CreatorMercadoPagoAccount", "CreatorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creator");
+                });
+
+            modelBuilder.Entity("comentapp.persistence.Models.MercadoPagoOAuthState", b =>
+                {
+                    b.HasOne("comentapp.persistence.Models.Creator", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creator");
+                });
+
             modelBuilder.Entity("comentapp.persistence.Models.Payment", b =>
                 {
                     b.HasOne("comentapp.persistence.Models.Creator", "Creator")
@@ -372,6 +491,8 @@ namespace comentapp.persistence.Migrations
             modelBuilder.Entity("comentapp.persistence.Models.Creator", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("MercadoPagoAccount");
 
                     b.Navigation("Payments");
                 });

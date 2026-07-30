@@ -12,8 +12,8 @@ using comentapp.persistence;
 namespace comentapp.persistence.Migrations
 {
     [DbContext(typeof(ComentappDbContext))]
-    [Migration("20260712195626_MpConnectModel")]
-    partial class MpConnectModel
+    [Migration("20260730232044_AccountAndPageConfig")]
+    partial class AccountAndPageConfig
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -89,6 +89,13 @@ namespace comentapp.persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("AllowLinks")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CoverPhotoUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<string>("CreatorName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -105,6 +112,13 @@ namespace comentapp.persistence.Migrations
                     b.Property<string>("KickLink")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
+
+                    b.Property<decimal?>("MinimumAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PresetAmounts")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TikTokLink")
                         .HasMaxLength(300)
@@ -375,6 +389,9 @@ namespace comentapp.persistence.Migrations
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProfilePhotoUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Surname")

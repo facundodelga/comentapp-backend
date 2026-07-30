@@ -30,6 +30,8 @@ namespace Comentapp.AuthenticationManager.Endpoint.Controllers
                 {
                     DonationErrorCode.CreatorNotFound => NotFound(new { error = "El creador no existe." }),
                     DonationErrorCode.CreatorNotConnected => UnprocessableEntity(new { error = "El creador no puede recibir donaciones todavía." }),
+                    DonationErrorCode.BelowMinimum => UnprocessableEntity(new { error = "El monto es menor al mínimo del creador." }),
+                    DonationErrorCode.LinksNotAllowed => UnprocessableEntity(new { error = "El creador no permite links en el comentario." }),
                     _ => StatusCode(502, new { error = "No se pudo iniciar el pago con Mercado Pago." }),
                 };
             }

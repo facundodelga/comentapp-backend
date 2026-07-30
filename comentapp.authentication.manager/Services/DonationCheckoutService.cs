@@ -35,6 +35,17 @@ namespace Comentapp.AuthenticationManager.Endpoint.Services
                 return Fail(DonationErrorCode.CreatorNotConnected);
             }
 
+            // Reglas de la config de página del creador.
+            if (creator.MinimumAmount is decimal min && request.Amount < min)
+            {
+                return Fail(DonationErrorCode.BelowMinimum);
+            }
+
+            if (!creator.AllowLinks && ContainsUrl(request.Comment))
+            {
+                return Fail(DonationErrorCode.LinksNotAllowed);
+            }
+
             var now = DateTime.UtcNow;
             var fee = decimal.Round(request.Amount * options.MarketplaceFeePercent / 100m, 2);
 
@@ -148,6 +159,11 @@ namespace Comentapp.AuthenticationManager.Endpoint.Services
 
             return refreshed.AccessToken;
         }
+
+        private static readonly System.Text.RegularExpressions.Regex UrlRegex =
+            new(@"(https?://|www\.)", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+
+        private static bool ContainsUrl(string text) => UrlRegex.IsMatch(text);
 
         private static DonationCheckoutResult Fail(DonationErrorCode error) =>
             new() { Success = false, Error = error };

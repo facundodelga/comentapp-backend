@@ -41,6 +41,14 @@ builder.Host.ConfigureContainer<ContainerBuilder>((context, containerBuilder) =>
     containerBuilder.RegisterType<DonationCheckoutService>()
         .As<IDonationCheckoutService>()
         .InstancePerLifetimeScope();
+
+    containerBuilder.RegisterType<AccountService>()
+        .As<IAccountService>()
+        .InstancePerLifetimeScope();
+
+    containerBuilder.RegisterType<CreatorPageConfigService>()
+        .As<ICreatorPageConfigService>()
+        .InstancePerLifetimeScope();
 });
 
 // ========== Data Protection ==========
