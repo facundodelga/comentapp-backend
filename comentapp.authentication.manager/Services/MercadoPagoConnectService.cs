@@ -4,7 +4,7 @@ using comentapp.persistence.Models;
 using comentapp.persistence.Repository;
 using Microsoft.Extensions.Logging;
 
-namespace comentapp.business.endpoint.Services
+namespace Comentapp.AuthenticationManager.Endpoint.Services
 {
     /// <summary>
     /// Implementa el flujo OAuth de Mercado Pago Connect.

@@ -1,4 +1,4 @@
-namespace comentapp.business.endpoint.DTOs
+namespace Comentapp.AuthenticationManager.Endpoint.DTOs
 {
     public class CreatorResponse
     {

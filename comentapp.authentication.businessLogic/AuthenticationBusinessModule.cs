@@ -29,9 +29,11 @@ namespace comentapp.authentication.businessLogic
                    .As<IAuthProviderFactory>()
                    .InstancePerLifetimeScope();
 
-            // ✅ Así sí funciona la colección
+            // Auto-registra los IAuthProvider del assembly, EXCLUYENDO LocalAuthProvider:
+            // la auth local (email/password) está desactivada — solo proveedores externos
+            // (Google). La clase se conserva para reactivarla en el futuro.
             builder.RegisterAssemblyTypes(ThisAssembly)
-                   .Where(t => t.IsAssignableTo<IAuthProvider>())
+                   .Where(t => t.IsAssignableTo<IAuthProvider>() && t != typeof(LocalAuthProvider))
                    .As<IAuthProvider>()
                    .InstancePerLifetimeScope();
 

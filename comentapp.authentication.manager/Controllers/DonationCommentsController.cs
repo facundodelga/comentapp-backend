@@ -1,10 +1,10 @@
 using System.Security.Claims;
-using comentapp.business.endpoint.DTOs;
-using comentapp.business.endpoint.Services;
+using Comentapp.AuthenticationManager.Endpoint.DTOs;
+using Comentapp.AuthenticationManager.Endpoint.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace comentapp.business.endpoint.Controllers
+namespace Comentapp.AuthenticationManager.Endpoint.Controllers
 {
     [Route("[controller]")]
     [ApiController]

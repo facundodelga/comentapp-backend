@@ -1,9 +1,11 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using comentapp.authentication.businessLogic;
+using comentapp.infrastructure.Modules;
 using comentapp.persistence;
 using Comentapp.AuthenticationManager.Endpoint.Mapper;
 using Comentapp.AuthenticationManager.Endpoint.Security;
+using Comentapp.AuthenticationManager.Endpoint.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.DataProtection;
 using System.Security.Claims;
@@ -24,11 +26,27 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 builder.Host.ConfigureContainer<ContainerBuilder>((context, containerBuilder) =>
 {
     containerBuilder.RegisterModule(new AuthenticationBusinessModule(context.Configuration));
+
+    // Negocio (Mercado Pago + creadores/donaciones) fusionado en el monolito.
+    containerBuilder.RegisterModule(new MercadoPagoModule(context.Configuration));
+
+    containerBuilder.RegisterType<CreatorService>()
+        .As<ICreatorService>()
+        .InstancePerLifetimeScope();
+
+    containerBuilder.RegisterType<MercadoPagoConnectService>()
+        .As<IMercadoPagoConnectService>()
+        .InstancePerLifetimeScope();
+
+    containerBuilder.RegisterType<DonationCheckoutService>()
+        .As<IDonationCheckoutService>()
+        .InstancePerLifetimeScope();
 });
 
 // ========== Data Protection ==========
-// ApplicationName compartido con comentapp.business.endpoint para que ambas APIs
-// puedan desencriptar la misma cookie de sesión (__Host-app_session).
+// ApplicationName fijo para no invalidar las cookies de sesión (__Host-app_session)
+// ya emitidas. Antes servía para compartir la cookie con el host business.endpoint
+// (ya fusionado en este monolito); ahora es un solo host pero se mantiene por estabilidad.
 builder.Services.AddDataProtection()
     .SetApplicationName("ComentApp")
     .PersistKeysToDbContext<ComentappDbContext>();

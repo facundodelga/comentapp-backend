@@ -12,9 +12,8 @@ ComentApp lets authenticated users send a **paid comment** to a single creator v
 # Build the whole solution (solution file is .slnx, not .sln)
 dotnet build comentapp-backend.slnx
 
-# Run an API (from its project dir)
-dotnet run --project comentapp.authentication.manager      # auth API
-dotnet run --project comentapp.business.endpoint           # business API
+# Run the single monolith host (auth + business)
+dotnet run --project comentapp.authentication.manager
 
 # EF Core migrations — run from the persistence project.
 # DesignTimeDbContextFactory drives design-time; migrations live in comentapp.persistence/Migrations.
@@ -26,13 +25,12 @@ There is **no test project** in the solution yet. When adding test-worthy behavi
 
 ## Architecture
 
-Five projects, layered:
+Four projects, layered (**monolith — single host**):
 
-- **comentapp.authentication.manager** — Auth Web API (controllers, `Program.cs`, cookie/OAuth wiring, AutoMapper profile). Thin controllers.
-- **comentapp.authentication.businessLogic** — Auth services + auth providers (local/Google) via `AuthProviderFactory`. Registered by `AuthenticationBusinessModule`.
-- **comentapp.business.endpoint** — Business Web API (comments/creators/payments). **Auth setup is currently commented out** in its `Program.cs` and it only registers `DatabaseModule` — most of this API is still a stub.
+- **comentapp.authentication.manager** — The one Web API host. Auth (cookie/Google wiring, AutoMapper profile) **and** business (creators, Mercado Pago connect, donation checkout) under `Controllers`/`Services`/`DTOs` (`Comentapp.AuthenticationManager.Endpoint.*`). Thin controllers. The former `comentapp.business.endpoint` host was merged in and deleted.
+- **comentapp.authentication.businessLogic** — Auth services + auth providers via `AuthProviderFactory`, registered by `AuthenticationBusinessModule`. **Auth is external-provider only (Google); local email/password is disabled** — `LocalAuthProvider` is excluded from the DI scan and the local endpoints (`login`/`register`/`confirm-email`) are `#if false`'d in `AuthenticationController`. Classes kept for future reactivation.
 - **comentapp.persistence** — EF Core 10 `ComentappDbContext`, entity models, repositories, migrations. Targets SQL Server LocalDB (`DefaultConnection`).
-- **comentapp.infrastructure** — External adapters exposed as Autofac modules: `EmailModule` (MailKit SMTP), `JwtModule`.
+- **comentapp.infrastructure** — External adapters exposed as Autofac modules: `EmailModule` (MailKit SMTP), `JwtModule`, `MercadoPagoModule` (OAuth + preference + token protector).
 
 ### Dependency injection
 

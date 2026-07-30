@@ -1,6 +1,6 @@
-using comentapp.business.endpoint.DTOs;
+using Comentapp.AuthenticationManager.Endpoint.DTOs;
 
-namespace comentapp.business.endpoint.Services
+namespace Comentapp.AuthenticationManager.Endpoint.Services
 {
     public enum DonationErrorCode
     {

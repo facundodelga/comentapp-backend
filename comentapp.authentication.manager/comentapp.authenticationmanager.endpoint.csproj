@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\comentapp.authentication.businessLogic\comentapp.authentication.businessLogic.csproj" />
+    <ProjectReference Include="..\comentapp.infrastructure\comentapp.infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

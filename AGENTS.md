@@ -9,13 +9,12 @@ Do not turn ComentApp into a subscription platform, content CMS, private messagi
 ## Solution Shape
 
 - Solution file: `comentapp-backend.slnx`
-- Auth API: `comentapp.authentication.manager`
+- **Single host (monolith): `comentapp.authentication.manager`** — hosts both auth and business.
 - Auth business logic: `comentapp.authentication.businessLogic`
-- Business API: `comentapp.business.endpoint`
 - Shared persistence: `comentapp.persistence`
 - Infrastructure: `comentapp.infrastructure`
 
-Keep auth behavior in auth projects, business workflows in business endpoint/service layers, EF models and repositories in persistence, and external adapters in infrastructure.
+`comentapp.business.endpoint` was merged into the manager host and deleted. Keep auth behavior in the auth projects, business workflows in the manager's `Services`/`Controllers`, EF models and repositories in persistence, and external adapters in infrastructure. **Authentication is external-provider only (Google); local email/password auth is disabled but kept for future use.**
 
 ## Current Stack
 

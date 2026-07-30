@@ -1,4 +1,4 @@
-namespace comentapp.business.endpoint.Services
+namespace Comentapp.AuthenticationManager.Endpoint.Services
 {
     public class ConnectStartResult
     {

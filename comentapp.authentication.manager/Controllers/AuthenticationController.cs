@@ -38,6 +38,7 @@ namespace Comentapp.AuthenticationManager.Endpoint.Controllers
             return Ok("Identidad funcionando correctamente");
         }
 
+#if false // ===== AUTH LOCAL DESACTIVADA — solo proveedores externos (Google). Clases conservadas en businessLogic para reactivar. =====
         /// <summary>
         /// Confirms a user's email address using the token issued at registration.
         /// </summary>
@@ -112,6 +113,7 @@ namespace Comentapp.AuthenticationManager.Endpoint.Controllers
 
             return StatusCode(500, result.ErrorMessage);
         }
+#endif
 
         /// <summary>
         /// Rotates the current session's refresh token (read from the auth cookie) and

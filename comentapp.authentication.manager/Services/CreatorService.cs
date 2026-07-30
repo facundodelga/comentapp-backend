@@ -1,7 +1,7 @@
 using comentapp.persistence.Models;
 using comentapp.persistence.Repository;
 
-namespace comentapp.business.endpoint.Services
+namespace Comentapp.AuthenticationManager.Endpoint.Services
 {
     public class CreatorService(
         ICreatorRepository creatorRepository,

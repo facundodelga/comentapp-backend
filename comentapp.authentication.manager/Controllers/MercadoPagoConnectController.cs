@@ -1,10 +1,10 @@
 using System.Security.Claims;
-using comentapp.business.endpoint.Services;
+using Comentapp.AuthenticationManager.Endpoint.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 
-namespace comentapp.business.endpoint.Controllers
+namespace Comentapp.AuthenticationManager.Endpoint.Controllers
 {
     /// <summary>
     /// Flujo de conexión de la cuenta Mercado Pago del creador (paso 3).

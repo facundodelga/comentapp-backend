@@ -1,4 +1,4 @@
-using comentapp.business.endpoint.DTOs;
+using Comentapp.AuthenticationManager.Endpoint.DTOs;
 using comentapp.infrastructure.Options;
 using comentapp.infrastructure.Service;
 using comentapp.persistence.Models;
@@ -6,7 +6,7 @@ using comentapp.persistence.Repository;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
-namespace comentapp.business.endpoint.Services
+namespace Comentapp.AuthenticationManager.Endpoint.Services
 {
     public class DonationCheckoutService(
         ILogger<DonationCheckoutService> logger,

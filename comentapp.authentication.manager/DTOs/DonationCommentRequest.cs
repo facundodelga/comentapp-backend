@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace comentapp.business.endpoint.DTOs
+namespace Comentapp.AuthenticationManager.Endpoint.DTOs
 {
     public class DonationCommentRequest
     {

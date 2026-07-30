@@ -1,6 +1,6 @@
 using comentapp.persistence.Models;
 
-namespace comentapp.business.endpoint.Services
+namespace Comentapp.AuthenticationManager.Endpoint.Services
 {
     public enum CreatorErrorCode
     {
